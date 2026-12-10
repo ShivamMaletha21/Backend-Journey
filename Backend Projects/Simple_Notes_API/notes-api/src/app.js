@@ -2,6 +2,10 @@ const express = require ("express");
 
 const app = express();
 
+// connecting MongoDB
+const connectDB = require ("./config/db");
+connectDB();
+
 //using middleware
 app.use(express.json());
 
