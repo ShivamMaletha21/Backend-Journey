@@ -76,4 +76,175 @@ const p1 = new Promise ((resolve,reject)=>{
 // the callback function inside .then() receives the fulfilled value of the Promise.
 p1.then((result)=>{
     console.log(result);
+});
+
+
+// Q14. Success and Failure 
+// Create a Promise containing:
+// let success = true;
+
+// - If true, resolve with "Operation successful".
+// - If false, reject with "Operation failed".
+// Handle both conditions using .then() and .catch().
+
+const promise2 = new Promise ((resolve,reject) =>{
+
+    let success = true;
+
+    if (success) {
+
+         resolve("operation successful");
+
+    } 
+    else {
+
+         reject ("operation failed");
+
+    }
+
+});
+
+promise2.then((result)=>{
+    console.log(result);
+
 })
+
+.catch((error)=>{
+    console.log(error);
+})
+
+// 17. Fetch User from Database 
+// Use the following dummy database:
+// const users = [
+//     { id: 1, name: "Shivam", age: 22 },
+//     { id: 2, name: "Rahul", age: 23 },
+//     { id: 3, name: "Aman", age: 21 }
+// ];
+
+// Create a function called fetchUser(id) that returns a Promise.
+
+// After 2 seconds:
+// - Find the user using .find().
+// - Resolve with the user object if found.
+// - Reject with an error if the user does not exist.
+
+
+const users = [
+    { id: 1, name: "Shivam", age: 22 },
+    { id: 2, name: "Rahul", age: 23 },
+    { id: 3, name: "Aman", age: 21 }
+];
+
+function fetchUser(id) {
+
+    return new Promise ((resolve,reject)=>{
+
+        setTimeout(()=>{
+
+          const user = users.find((user)=> user.id === id);
+
+          if (user) {
+            resolve(user);
+          }
+
+          else 
+          {
+            reject("User not found");
+          }
+ 
+          },2000);
+
+        });
+    }
+
+    fetchUser(2)
+    .then ((result)=>{
+        console.log(result);
+    })
+
+    .catch((error)=>{
+        console.log(error);
+    })
+
+
+//     Q20. Create an Async Function 
+// Create an async function called getName() that returns "Shivam".
+
+// Perform the following tasks:
+// 1. Call the function and print its return value directly.
+// 2. Check whether its return value is a Promise using instanceof.
+// 3. Receive its fulfilled value using .then().
+// 4. Receive its fulfilled value using await inside another async function.
+
+async function getName() {
+    return "Shivam Maletha";
+}
+
+const result = getName();
+console.log(result);
+
+console.log(result instanceof Promise);
+
+result.then((result)=>
+console.log(result));
+
+async function displayName() {
+
+    const result = await getName();
+    console.log(result);
+}
+
+
+displayName();
+
+// Q21. Convert Promise to Async/Await 
+// Convert the following code into async/await syntax.
+
+
+// const p1 = new Promise((resolve, reject) => {
+
+//     setTimeout(() => {
+//         resolve("Data fetched");
+//     }, 2000);
+
+// });
+
+// p1.then((data) => {
+//     console.log(data);
+// })
+// .catch((error) => {
+//     console.log(error);
+// });
+
+
+
+// Use:
+// - async
+// - await
+// - try
+// - catch
+
+
+
+const p3 = new Promise((resolve, reject) => {
+
+    setTimeout(() => {
+        resolve("Data fetched");
+    }, 2000);
+
+});
+
+async function getData() {
+
+    try {
+        const data = await p3;
+        console.log(data);
+    }
+
+    catch (error) {
+
+        console.log(error);
+
+    }
+}
+getData();
