@@ -77,7 +77,7 @@ async function displayUser(){
 
 displayUser();
 
-// Q6. Wait for a Promise
+// Q4. Wait for a Promise
 
 // Create an async function that:
 // - Waits for p1.

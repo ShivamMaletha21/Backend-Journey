@@ -4,7 +4,7 @@ let connectDB =  async () => {
 
     try {
 
-        await mongoose.connect('mongodb+srv://shivam:maletha123@cluster0.0tf9ipd.mongodb.net/database_name')
+        await mongoose.connect('mongodb+srv://shivam:jlkg43#23@cluster0.0tf9ipd.mongodb.net/database_name')
 
         console.log("mongodb connected");
 
