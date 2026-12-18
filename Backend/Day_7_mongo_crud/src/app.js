@@ -144,4 +144,105 @@ app.delete("/products/:id", async (req, res) => {
     }
 });
 
+// update
+app.patch ("/products/:id", async (req,res)=>{
+
+    try {
+
+        // extracting id
+        let {id} = req.params;
+
+        // checking id format
+        if (!mongoose.isObjectIdOrHexString(id)) {
+
+            return res.status(400).json ({
+                 message : "Invalid product id",
+            });
+        }
+
+        // destructuring req body
+        let {
+            productName,
+            description,
+            amount,
+            currency,
+            category
+        } = req.body ?? {};
+
+        // creating an empty object for updates
+        let updateData = {};
+
+        if (productName !==undefined) {
+            updateData.productName = productName;
+        }
+        if (description !== undefined) {
+            updateData.description = description;
+        }
+        if (category !== undefined) {
+            updateData.category = category;
+        }
+
+        if (amount !== undefined) {
+            updateData["price.amount"] = amount;
+        }
+
+        if (currency !==undefined) {
+            updateData["price.currency"] = currency;
+        }
+
+        // checking any fields were provided
+        if (Object.keys(updateData).length ===0) {
+            return res.status(400).json ({
+                message: "No valid fields provided for update",
+            });
+        }
+
+        // updating product in MongoDB
+
+        let updatedProduct = await ProductModel.findByIdAndUpdate(
+            id,
+            {$set : updateData},
+
+            {
+                returnDocument: "after", // or you can use new:true;
+                runValidators: true,
+            },
+
+        );
+
+        // checking if product exists 
+        if (!updatedProduct) {
+
+            return res.status (404).json ({
+                message: "product not found",
+            });
+        }
+
+        // if product os sucessfully updates
+        return res.status(200).json ({
+            message: "product updates successfully",
+            product: updatedProduct,
+        });
+
+    }
+
+    catch (error) {
+
+        console.log(error);
+        
+        if (error.name === "ValidationError" || 
+            error.name === "CastError"
+        )
+        {
+            return res.status(400).json ({
+                message: error.message,
+            });
+        }
+
+        return res.status(500).json ({
+            message : "Internal server error",
+        })
+    }
+});
+
 module.exports = app;
