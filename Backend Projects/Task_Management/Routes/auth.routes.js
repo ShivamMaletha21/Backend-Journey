@@ -1,0 +1,1 @@
+// defines authentication API endpoints

@@ -1,0 +1,1 @@
+// handles application errors centrally

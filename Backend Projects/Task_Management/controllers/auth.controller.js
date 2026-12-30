@@ -1,0 +1,1 @@
+// it handles registration, login and logout

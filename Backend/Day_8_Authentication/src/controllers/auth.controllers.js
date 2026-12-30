@@ -50,6 +50,7 @@ let registerController = async (req, res) => {
         });
 
         // now token bnana after registration
+        
         // we use jwt, write -> npm install jsonwebtoken
         // jwt data ko sign krega and token bnadega
         // JWT signs the data, it does not encrypt it
